@@ -73,3 +73,30 @@ CRM自体のインストールはこれだけです。インストールと設�
 
 なお、CTIタブローテショーン設定は、ポップアップの挙動に関係します。ポップアップするタブ数を制限しないと、無制限にタブが開いてしまうので、ここで設定した数のタブを開いたら、一番古いタブをポップアップ用に再利用します。4が設定されている場合には、最大で4タブが開き、ローテーションで使用されます。
 
+### ABS連携
+
+ABSと連携させて使用(Click 2 Call等)する場合には config.php に加えて、AMIとの連携を行う必要があります。Asteriskの manager.conf に適切な設定がなされていることを確認の上、php/amiauth.php を編集してください。添付のものは以下のようになっています。
+```
+<?php
+
+define('AMIUSERNAME', 'abspadmin');
+define('AMIPASSWORD', 'amipass1234');
+
+?>
+```
+要するにAMIに接続できるユーザ名とパスワードを設定します。
+
+### 郵便番号検索
+
+郵便番号から住所検索を行うにはまず、日本郵便からCSVを入手します。
+
+https://www.post.japanpost.jp/zipcode/dl/utf-readme.html
+
+1行1レコードタイプの、utf_ken_all.csv を入手、展開しておいてください。
+
+https://github.com/takao-t/simple-crm/tree/main/scripts
+
+ここにある import-zip.php を編集し、ZipCodeDbDriver.php へのパスを正しく設定してください。
+
+設定した上で php import-zip.php utf_ken_all.csv を実行すると郵便番号と住所がデータベースに登録されます。変更があった場合には再度この作業を行ってください。データベースの内容が更新されます。
+
