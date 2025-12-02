@@ -113,3 +113,13 @@ https://github.com/takao-t/simple-crm/tree/main/popup-notifier
 <img width="427" height="359" alt="Simple-CRMシステム - Google Chrome 2025_12_03 3_38_58" src="https://github.com/user-attachments/assets/9e417dde-4abe-431a-a817-37b51c81f371" />
 
 ポップアップの連動は ABS の場合には、すでに処理が入っていますが、ABS以外で使う場合にはトリガーを自力で設定する必要があります。
+
+## CRM設定
+
+CRM自体の設定はあまりありません。
+
+<img width="1022" height="826" alt="キャプチャ - エクスプローラー 2025_12_03 3_45_37" src="https://github.com/user-attachments/assets/93b1b5ca-4912-4637-bc6a-6af65c676d34" />
+
+管理者でログインすると「システム」設定が行えます。ABSとの連携機能を使っていないと設定項目はほとんど出ませんが、全設定項目は上の画面の通りです。トークン、ポートはポップアップデーモンの設定にあわせます。
+
+ABS連携の場合にはClick 2 Callで発信する際のダイヤルプレフィックスを設定しておいてください。また、電話機に表示させるCIDnameをABSのAstDBのものを使うか、このCRMから取得するかを選べます。
