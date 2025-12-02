@@ -100,3 +100,16 @@ https://github.com/takao-t/simple-crm/tree/main/scripts
 
 設定した上で php import-zip.php utf_ken_all.csv を実行すると郵便番号と住所がデータベースに登録されます。変更があった場合には再度この作業を行ってください。データベースの内容が更新されます。
 
+### ポップアップ
+
+ポップアップ処理用のデーモンを以下の README をよく読んでインストールしてください。
+
+https://github.com/takao-t/simple-crm/tree/main/popup-notifier
+
+ポップアップ処理のポート番号はポップアップ処理用デーモンの設定(popup-notifier.conf)と CRM の設定をあわせる必要がありますが、CRMの設定はWebUIのシステム設定から行えます。2種類のポート番号があるので注意してください。クライアント(Websocket)用がCRMとの連携用です。
+
+当然ですが、ブラウザのポップアップを許可に設定してください。設定が正しいのにポップアップしない原因の第一はこれです。ポップアップ用デーモンとCRMが正しく通信しているかどうかはブラウザのコンソール(F12)で確認できます。コンソールメッセージで以下のように表示されていれば接続は正しく行われています。
+
+<img width="427" height="359" alt="Simple-CRMシステム - Google Chrome 2025_12_03 3_38_58" src="https://github.com/user-attachments/assets/9e417dde-4abe-431a-a817-37b51c81f371" />
+
+ポップアップの連動は ABS の場合には、すでに処理が入っていますが、ABS以外で使う場合にはトリガーを自力で設定する必要があります。
