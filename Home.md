@@ -147,3 +147,19 @@ ABS連携の場合にはClick 2 Callで発信する際のダイヤルプレフ�
 ## SSL使用時の注意点
 
 SSLを使用する場合にはapache等を適切に設定し、CRMが正しくhttpsで通信できるようにするだけでなく、ポップアップ(使用しているなら)にも適用する必要があります。popup-notifier.confにapacheに設定したのと同じ証明書を設定する必要があります。ポップアップ処理のJavaScriptがwsかwssを利用するかはCRMの接続がhttpかhttpsかを自動判別して切り替えるようになっています。
+
+## DBにMariaDBを使用する場合
+
+DBにMariaDBを使用する場合、php/conrig_maria.php を編集します。
+
+```
+<?php
+//define('DB_TYPE', 'mariadb');
+define('CRM_DB_HOST', 'localhost');
+define('CRM_DB_NAME', 'crm_db');
+define('CRM_DB_USER', 'astmaria');
+define('CRM_DB_PASS', 'astpass');
+```
+
+移行スクリプト等は用意していないので注意してください。DBを切り替えるとユーザ登録や設定もMariaDBを使用するようになります。使う前にデータベースの作成(上の例なら crm_db)とGRANTを行っておいてください。テーブルはDBのドライバが自動で作成します。
+
