@@ -152,6 +152,8 @@ SSLを使用する場合にはapache等を適切に設定し、CRMが正しくht
 
 DBにMariaDBを使用する場合、php/conrig_maria.php を編集します。
 
+MariaDBを使用する場合にはDB_TYPEをmariadbにします(配布時にはコメントアウトされています)。
+
 ```
 <?php
 //define('DB_TYPE', 'mariadb');
