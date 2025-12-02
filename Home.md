@@ -23,3 +23,53 @@ CRM欲しいですよね、CRM。ちょっとしたPBXシステムでもCRMが�
 Webサーバ(Apache2),PHP,php-mbstring,php-sqlite3,php-pdo,php-mysql
 
 ブラウザはChrome、Edgeなど。JavaScript対応していればOK
+
+## インストール
+
+### CRM自体
+
+https://github.com/takao-t/simple-crm/tree/main/web
+
+この下のファイル全てを適当なディレクトリにコピーします。/var/www/html/crm 等です。
+
+Ubuntu等、一部のディストリビューションでは初期設定ではPHPが無効になっているものがありますので、PHPを有効にしてください。
+
+データベースをSQLite3で使用する場合には、データベースのディレクトリを決めてください。例えば /var/lib/simple-crm/ 等にします。ディレクトリを作成し、権限を適切に設定してください。通常は www-data:www-data です。
+
+config.phpを編集します。
+```
+<?php
+/**
+ * システム設定ファイル
+ * データベースパス、機能フラグなど、インストール時に決定する値を定義する
+ */
+
+// --- データベース設定 ---
+// CRMユーザー用データベースのパス
+//define('USER_DB_PATH', __DIR__ . '/../db/crm_user_db.sqlite3');
+define('USER_DB_PATH', '/var/lib/simple_crm/crm_user_db.sqlite3');
+// CRM顧客用データベースのパス
+//define('CRM_DB_PATH', __DIR__ . '/../db/crm_db.sqlite3');
+define('CRM_DB_PATH', '/var/lib/simple_crm/crm_db.sqlite3');
+
+// --- 機能フラグ ---
+// CTIポップアップ機能の使用可否 (true: 有効 / false: 無効)
+// インストール時にポップアップを使用しない場合は 'false' に設定
+define('FEATURE_CTI_POPUP_ENABLED', true);
+//define('FEATURE_CTI_POPUP_ENABLED', false);
+
+// CTIタブローテーション設定
+// 同時に開くCTIポップアップタブの最大数
+define('MAX_CTI_TABS', 4);
+
+//
+// PBXにABSを使用する場合にはtrueを設定、使用しない場合にはfalse
+//
+define('USE_ABS', true);
+```
+SQLite3を使う場合にはデータベースのパスに注意してください。ポップアップや、ABSとの連携機能は環境に応じて設定します。ポップアップの使用にはポップアップ通知用デーモンをインストールする必要があります(後で説明します)。ポップアップを使用しない、ABSと連携させない場合にはそれぞれの項目にfalseを設定してください。PBXはABSである必要はないのですが、ABSを使うとClick 2 Call (C2C)機能等が使えるようになります。
+
+CRM自体のインストールはこれだけです。インストールと設定が終わったらアクセスすると、最初のユーザ登録画面になりますので、ユーザ登録を行います。この「最初の」ユーザは管理者になります。
+
+なお、CTIタブローテショーン設定は、ポップアップの挙動に関係します。ポップアップするタブ数を制限しないと、無制限にタブが開いてしまうので、ここで設定した数のタブを開いたら、一番古いタブをポップアップ用に再利用します。4が設定されている場合には、最大で4タブが開き、ローテーションで使用されます。
+
