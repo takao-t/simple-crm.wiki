@@ -112,6 +112,14 @@ https://github.com/takao-t/simple-crm/tree/main/popup-notifier
 
 <img width="427" height="359" alt="Simple-CRMシステム - Google Chrome 2025_12_03 3_38_58" src="https://github.com/user-attachments/assets/9e417dde-4abe-431a-a817-37b51c81f371" />
 
+ポップアップを試すにはcurlでトリガーしてみてください。
+
+'''
+curl -X POST "http://127.0.0.1:8989/api/trigger?phone=0312345678&exten=all&token=mytoken" -m 
+'''
+
+exten=all を指定すると全てのCRMが反応します。ポート番号とトークンは設定したものにあわせます。
+
 ポップアップの連動は ABS の場合には、すでに処理が入っていますが、ABS以外で使う場合にはトリガーを自力で設定する必要があります。
 
 ## CRM設定
