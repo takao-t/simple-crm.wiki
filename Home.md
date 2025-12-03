@@ -24,6 +24,8 @@ Webサーバ(Apache2),PHP,php-mbstring,php-sqlite3,php-pdo,php-mysql
 
 ブラウザはChrome、Edgeなど。JavaScript対応していればOK
 
+あたりまえですがDBとしてSQLite3かMariaDBは必要です。SQLite3自体はAsteriskのインストールにも必要なので、Asteriskがコンパイルできる環境なら問題はありません。
+
 ## インストール
 
 ### CRM自体
