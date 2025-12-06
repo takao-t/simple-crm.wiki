@@ -20,7 +20,7 @@ CRM欲しいですよね、CRM。ちょっとしたPBXシステムでもCRMが�
 ・日本郵便のデータを取り込むことで郵便番号から住所検索
 
 ## 必要な環境
-Webサーバ(Apache2),PHP,php-mbstring,php-sqlite3,php-pdo,php-mysql
+Webサーバ(Apache2),PHP,php-mbstring,php-sqlite3,php-pdo (オプション)php-mysql
 
 ブラウザはChrome、Edgeなど。JavaScript対応していればOK
 
