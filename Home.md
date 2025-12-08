@@ -19,6 +19,8 @@ CRM欲しいですよね、CRM。ちょっとしたPBXシステムでもCRMが�
 
 ・日本郵便のデータを取り込むことで郵便番号から住所検索
 
+・ABSと連携させることでClick 2 Call、着信履歴からの参照
+
 ## 必要な環境
 Webサーバ(Apache2),PHP,php-mbstring,php-sqlite3,php-pdo (オプション)php-mysql
 
