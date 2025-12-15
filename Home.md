@@ -131,7 +131,7 @@ https://github.com/takao-t/simple-crm/tree/main/popup-notifier
 ポップアップを試すにはcurlでトリガーしてみてください。
 
 ```
-curl -X POST "http://127.0.0.1:8989/api/trigger?phone=0312345678&exten=all&token=mytoken" -m 
+curl -X POST "http://127.0.0.1:8989/api/trigger?phone=0312345678&exten=all&token=mytoken" -m 1
 ```
 
 exten=all を指定すると全てのCRMが反応します。ポート番号とトークンは設定したものにあわせます。
