@@ -22,6 +22,8 @@ CRM欲しいですよね、CRM。ちょっとしたPBXシステムでもCRMが�
 
 ・ABSと連携させることでClick 2 Call、着信履歴からの参照
 
+・超軽量のWebPhoneが付きました。CRMだけで通話が可能です。なお、この機能を使うには[ABS](https://github.com/takao-t/abs)と[GAG](https://github.com/takao-t/GoAstGateway)が必要です。
+
 ## 必要な環境
 Webサーバ(Apache2),PHP,php-mbstring,php-sqlite3,php-pdo (オプション)php-mysql
 
@@ -88,16 +90,25 @@ CRM自体のインストールはこれだけです。インストールと設�
 
 ### ABS連携
 
-ABSと連携させて使用(Click 2 Call等)する場合には config.php に加えて、AMIとの連携を行う必要があります。Asteriskの manager.conf に適切な設定がなされていることを確認の上、php/amiauth.php を編集してください。添付のものは以下のようになっています。
+ABSと連携させて使用(Click 2 Call等)する場合には config.php のAMI関連設定を変更します。Asteriskの manager.conf に適切な設定がなされていることを確認の上、php/config.php を編集してください。添付のものは以下のようになっています。
 ```
-<?php
+//
+// PBXにABSを使用する場合にはtrueを設定、使用しない場合にはfalse
+//
+define('USE_ABS', true);
 
-define('AMIUSERNAME', 'abspadmin');
-define('AMIPASSWORD', 'amipass1234');
+// --- ABSログ設定 ---
+// ABSの着信ログデータベースのパス (USE_ABS = true の場合のみ使用)
+define('ABS_LOG_PATH', '/var/log/asterisk/abslog.sqlite3');
 
-?>
+// --- AMI接続情報 ---
+// ABS連携等でAMI接続が必要な場合以下を設定
+define('AMI_HOST', 'localhost');
+define('AMI_USER', 'abspadmin');
+define('AMI_PASS', 'amipass1234');
+define('AMI_PORT', '5038');
 ```
-要するにAMIに接続できるユーザ名とパスワードを設定します。
+要するにAMIに接続できるホスト、ポート、ユーザ名とパスワードを設定します。
 
 あわせて、ABS「が」簡単CRMのDB「を」参照し、電話機のCID名を表示させる機能(現バージョンのABSには組み込み済)を使うには、CID名参照用スクリプトをコピーしておく必要があります。
 
@@ -193,4 +204,23 @@ define('CRM_DB_PASS', 'astpass');
 移行スクリプト等は用意していないので注意してください(エクスポート/インポートは使えます。後述)。DBを切り替えるとユーザ登録や設定もMariaDBを使用するようになります。使う前にデータベースの作成(上の例なら crm_db)とGRANTを行っておいてください。テーブルはDBのドライバが自動で作成します。
 
 途中からデータベースを切り替えたい場合には、移行スクリプト等は用意していませんので、切り替える前に一旦、エクスポートでCSVとして出力し、切り替えた後にCSVインポートを行ってください。ただし、ユーザ登録等は移行できないので再度、登録しなおしてください。
+
+###ブラウザフォン(WebPhone)
+
+CRM組み込みのブラウザフォンを使いたい場合には、GoAstGateway(GAG)を正しくインストールしデーモン化しておいてください。加えてABS側でWebsocket内線を設定してください。
+
+conifig.php で以下の個所を設定します。
+```
+// CRM組み込みブラウザフォン設定
+//  注意:組み込みブラウザフォンを使うにはGAGが必要
+// ブラウザフォン(左メニュー下)表示設定
+define('FEATURE_WEBPHONE_ENABLED', true);
+// JWT認証用のシークレット(GAGの設定とあわせる)
+define('JWT_SECRET', "CHANGE_THIS_TO_A_VERY_LONG_RANDOM_STRING");
+// GAG接続ポート
+define('WEBPHONE_WS_PORT', '8766');
+// GAG接続エンドポイント
+define('WEBPHONE_WS_PATH', '/phone');
+```
+JWT認証のシークレット(鍵)はGAGに設定したものにあわせて設定します。なお、config.phpのブラウザフォンの使用可否(FEATURE_WEBPHONE_ENABLED)はグローバル設定です。この設定を true にした上で、各ユーザ毎に使用可否を設定してください。ブラウザフォンを使わず、ハードフォンを使うユーザではブラウザフォンの表示は「邪魔」になるので表示させません。
 
