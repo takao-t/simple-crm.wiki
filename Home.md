@@ -3,7 +3,7 @@ CRM欲しいですよね、CRM。ちょっとしたPBXシステムでもCRMが�
 
 簡単CRMというネーミングはアレなのですが、まあごくごく単純なCRMです。名刺にメモが書ける程度のCRMです。そんなもんCRMと呼ぶほどじゃないだろうってのは、その通りです。
 
-<img width="1036" height="825" alt="Simple-CRMシステム - Google Chrome 2026_01_09 8_04_07" src="https://github.com/user-attachments/assets/76bb56fa-6a43-49ec-8c6d-cf4f5e8a07d7" />
+<img width="1024" alt="Simple-CRMシステム - Google Chrome 2026_01_09 8_04_07" src="https://github.com/user-attachments/assets/76bb56fa-6a43-49ec-8c6d-cf4f5e8a07d7" />
 
 
 ## 機能など
